@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>My Mom & Dad</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #a2d2ff, #ffafcc);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 20px;
+            color: #333;
+        }
+        h1 { color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .emoji-bar { font-size: 2rem; margin: 20px 0; }
+        .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+        .gallery img { width: 200px; height: 200px; object-fit: cover; border-radius: 15px; border: 3px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .gallery div {
+            margin: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            transition: transform 0.2s;
+            cursor: pointer; /* แสดงรูปมือเพื่อให้รู้ว่าคลิกได้ */
+        }
+        .gallery div:hover { transform: scale(1.05); } /* เอฟเฟกต์เมื่อวางเมาส์ */
+        .gallery p {
+            font-size: 1rem;
+            color: #555;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .heart-btn { font-size: 3rem; background: none; border: none; cursor: pointer; transition: transform 0.2s; }
+        .heart-btn:active { transform: scale(1.2); }
+        #counter { font-size: 1.5rem; color: #fff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>My Mom & Dad ❤️</h1>
+    
+    <div class="emoji-bar">
+        🦆 👨‍🦰 🐟 🥜 🧞‍♂️ 🅰️
+    </div>
+
+    <button class="heart-btn" onclick="increment()">❤️</button>
+    <p id="counter">กดหัวใจได้เลย: 0</p>
+
+    <div class="gallery">
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/1CSqqGHQILggxFC9gHqNePyGYAnEZnE6a')">
+            <img src="https://lh3.googleusercontent.com/d/1CSqqGHQILggxFC9gHqNePyGYAnEZnE6a" alt="Mom & Dad">
+            <p>น้องนัท </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/1w7jyzeO7EnZHBNmkEFhpSfKPcgpHqSYS')">
+            <img src="https://lh3.googleusercontent.com/d/1w7jyzeO7EnZHBNmkEFhpSfKPcgpHqSYS" alt="Photo">
+            <p>ถั่วนัท </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/1xo0C6ZkjIyswMwg7E1P4CzNSVO8u3jVH')">
+            <img src="https://lh3.googleusercontent.com/d/1xo0C6ZkjIyswMwg7E1P4CzNSVO8u3jVH" alt="Photo">
+            <p>จินนี่ </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/140NA1vPFvlSOTK-oJVfQc82KIVC08Tmm')">
+            <img src="https://lh3.googleusercontent.com/d/140NA1vPFvlSOTK-oJVfQc82KIVC08Tmm" alt="Photo">
+            <p>น้องเป็ด </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/1pNA-gkWra3cjz-j2O2IyUJpvL7ye0eht')">
+            <img src="https://lh3.googleusercontent.com/d/1pNA-gkWra3cjz-j2O2IyUJpvL7ye0eht" alt="Photo">
+            <p>น้องเบนเท็น </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/17LlZfZ7fq_OFXGzjwS1uUWwjF-mP1hMd')">
+            <img src="https://lh3.googleusercontent.com/d/17LlZfZ7fq_OFXGzjwS1uUWwjF-mP1hMd" alt="Photo">
+            <p>น้องเอ </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/1HH1R8MuiMe5-x-N7d0Uj6-HEBf1U_vOB')">
+            <img src="https://lh3.googleusercontent.com/d/1HH1R8MuiMe5-x-N7d0Uj6-HEBf1U_vOB" alt="Photo">
+            <p>น้องหรั่ง </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/1P55vJ86Hf2Bli343EaEkFrus2H60GLGM')">
+            <img src="https://lh3.googleusercontent.com/d/1P55vJ86Hf2Bli343EaEkFrus2H60GLGM" alt="Photo">
+            <p>น้องเบน </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/1Ab9QSoNnQ_lA6TuFRZdfuoh4uEvEY9EF')">
+            <img src="https://lh3.googleusercontent.com/d/1Ab9QSoNnQ_lA6TuFRZdfuoh4uEvEY9EF" alt="Photo">
+            <p>ซองจินอู </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/1-z7Hl6dQkl-BjiN9vy8NfkfIPS1jsnb-')">
+            <img src="https://lh3.googleusercontent.com/d/1-z7Hl6dQkl-BjiN9vy8NfkfIPS1jsnb-" alt="Photo">
+            <p>น้องเป็ด2 </p>
+        </div>
+        
+        <div onclick="openImage('https://lh3.googleusercontent.com/d/1N1mO8e3otEMWjXpXcAIgEV00ptpbUWYx')">
+            <img src="https://lh3.googleusercontent.com/d/1N1mO8e3otEMWjXpXcAIgEV00ptpbUWYx" alt="Photo">
+            <p>น้องเป็ดน้อย </p>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        function increment() {
+            count++;
+            document.getElementById('counter').innerText = "กดหัวใจได้เลย: " + count;
+        }
+
+        // ฟังก์ชันสำหรับเปิดภาพขนาดเต็มในหน้าต่างใหม่
+        function openImage(imageUrl) {
+            window.open(imageUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
